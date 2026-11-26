@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "safety-fakeplayer-reminder",
+  "version": "${version}",
+  "name": "STAHelp",
+  "description": "STAHelp：客户端侧的 Carpet 假人安全提醒与服务器状况面板，包含召唤提示、击杀致谢、周日重启提醒、TPS/MSPT、Servux worldtest 与可调界面。",
+  "authors": ["wong"],
+  "license": "MIT",
+  "icon": "assets/safety-fakeplayer-reminder/icon.png",
+  "environment": "client",
+  "mixins": ["safety-fakeplayer-reminder.mixins.json"],
+  "entrypoints": {
+    "client": ["com.wong.safety.SafetyFakeplayerReminder"],
+    "modmenu": ["com.wong.safety.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": ">=21.0.0",
+    "cloth-config": ">=26.3.159",
+    "malilib": ">=0.30.2"
+  },
+  "custom": {
+    "modmenu": {
+      "update_checker": false
+    }
+  }
+}

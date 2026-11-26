@@ -1,0 +1,39 @@
+# ---- Gradle / 构建产物 ----
+.gradle/
+build/
+out/
+*.class
+
+# ---- Minecraft 运行目录（日志、配置、世界、资源缓存） ----
+run/
+logs/
+crash-reports/
+
+# ---- 私有调研草稿与临时编译产物 ----
+.research/
+
+# ---- 第三方编译期依赖（不随仓库分发，见 README「构建」） ----
+libs/*.jar
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+
+# ---- 含服务器/假人名与本地界面的截图，以及重复版式图（只留一张全功能总览） ----
+docs/screenshots/
+docs/STAHelp-真实界面一图流.png
+docs/STAHelp-手机大字版.png
+docs/STAHelp-手机版一图流.png
+docs/STAHelp-群聊窄图.png
+
+# ---- 系统垃圾 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+hs_err_pid*
+replay_pid*
+*.log

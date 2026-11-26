@@ -1,0 +1,50 @@
+plugins {
+    // 26.x 线用原生 loom（无 remap 后缀），依赖一律走 implementation（非 1.x 时代的 mod 依赖配置）。
+    id 'net.fabricmc.fabric-loom' version "1.17.21"
+    id 'maven-publish'
+}
+
+group = "com.wong.safety"
+version = "0.1.0"
+
+repositories {
+    // 可选集成 Mod Menu / Cloth Config（仅编译期依赖；运行时缺失时自动回退）。
+    maven { url = "https://maven.terraformersmc.com/releases/" }
+    maven { url = "https://maven.shedaniel.me/" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.3"
+    // 26.1 起 Minecraft 不再混淆，Mojang 官方类名直接可用，因此没有映射声明
+    // （26.x 无 yarn，loom 26.1+ 对未混淆版本默认即官方名；官方 26.2 / 26.3 分支示例都不写映射行）。
+    // 依赖配置用 implementation（1.x 时代是 mod 依赖配置，26.x 用普通 implementation）。
+    implementation "net.fabricmc:fabric-loader:0.19.5"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.161.0+26.3"
+
+    // 只用到 ModMenuApi / ConfigScreenFactory，运行时由整合包的 Mod Menu 提供。
+    compileOnly "com.terraformersmc:modmenu:21.0.0"
+
+    // Cloth Config 作为可选的 Mod Menu 配置界面；运行时由整合包提供。
+    compileOnly "me.shedaniel.cloth:cloth-config-fabric:26.3.159"
+
+    // MaLiLib 作为可选的配置页注册目标；运行时由整合包提供，仓库内保留编译期 API。
+    compileOnly files("libs/malilib-fabric-26.3-0.30.2.jar")
+}
+
+processResources {
+    filesMatching('fabric.mod.json') {
+        expand "version": version
+    }
+}
+
+java {
+    withSourcesJar()
+}
+
+// 使用当前 JDK（>=25）编译，并强制生成 Java 25 字节码。
+// 这样无需 Gradle 从 GitHub 下载 JDK 25；Minecraft 26.3 运行时要求 Java 25+。
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    // 源码里有中文提示；Windows 默认 GBK 编译会把字符串写成乱码。
+    options.encoding = "UTF-8"
+}

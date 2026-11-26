@@ -1,0 +1,29 @@
+# 统一行尾：文本一律 LF 入库，避免 Linux/CI 下 gradlew 因 CRLF 失效
+* text=auto eol=lf
+
+*.java    text eol=lf
+*.gradle  text eol=lf
+*.md      text eol=lf
+*.json    text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.properties text eol=lf
+gradlew   text eol=lf
+
+# Windows 批处理必须 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制，禁止行尾转换与文本 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.jar binary
+*.zip binary
+*.gz binary
+*.ogg binary
+*.class binary
+
+# GitHub 语言统计：把 docs 里的图片排除在“文档”统计之外
+docs/** linguist-documentation
